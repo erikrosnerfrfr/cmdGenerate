@@ -1,0 +1,57 @@
+/*
+Converts CSV, JSON, YAML or XML to JSON or YAML, and JSON or YAML to YAML or JSON.
+*/
+app converter;
+
+/*
+Validates given file
+*/
+command validate --encodingSource --enforceJsonc --verbose --debug --quiet 
+    // Source file, type is automatically recognized by extension
+    <source>;
+
+/*
+Converts given file to another format
+*/
+command convert --encodingSource --encodingTarget --enforceJsonc --dry --verbose --debug --quiet 
+    // Source file, type is automatically recognized by extension
+    <source> 
+    // Target file, type is automatically recognized by extension (JSONC will be without comments)
+    <target>;
+
+command info;
+
+/*
+Prints out extra messages.
+*/
+option verbose: boolean = false;
+
+/*
+Prints out messages for developers.
+*/
+option debug: boolean = false;
+
+/*
+Does not emit any messages, only returns exit code.
+*/
+option quiet: boolean = false;
+
+/*
+Does not actually write anything
+*/
+option dry: boolean = false;
+
+/*
+Encoding of source file, the typical encodings (e.g. utf8)
+*/
+option encodingSource: string;
+
+/*
+Encoding of target file, the typical encodings (e.g. utf8)
+*/
+option encodingTarget: string;
+
+/*
+Treats file with extension "json" as json with comments.
+*/
+option enforceJsonc: boolean = false;
