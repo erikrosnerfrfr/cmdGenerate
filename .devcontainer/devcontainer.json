@@ -30,6 +30,7 @@
 				"firefox-devtools.vscode-firefox-debug",
 				"humao.rest-client",
 				"mikestead.dotenv",
+				"mike-lischke.vscode-antlr4",
 				"ms-vscode-remote.remote-containers",
 				"ms-vscode.extension-test-runner",
 				"ms-vscode.live-server",
