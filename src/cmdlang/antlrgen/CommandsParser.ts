@@ -24,8 +24,7 @@ export class CommandsParser extends antlr.Parser {
     public static readonly ARGUMENT = 10;
     public static readonly STRING = 11;
     public static readonly VALUE = 12;
-    public static readonly TYPE = 13;
-    public static readonly IDENTIFIER = 14;
+    public static readonly IDENTIFIER = 13;
     public static readonly RULE_program = 0;
     public static readonly RULE_statement = 1;
     public static readonly RULE_def = 2;
@@ -38,7 +37,7 @@ export class CommandsParser extends antlr.Parser {
 
     public static readonly symbolicNames = [
         null, null, null, null, null, "WHITESPACE", "COMMENT", "ONE_LINE_COMMENT", 
-        "INT", "FLAG", "ARGUMENT", "STRING", "VALUE", "TYPE", "IDENTIFIER"
+        "INT", "FLAG", "ARGUMENT", "STRING", "VALUE", "IDENTIFIER"
     ];
     public static readonly ruleNames = [
         "program", "statement", "def", "optionDef", "commandDef",
@@ -146,7 +145,7 @@ export class CommandsParser extends antlr.Parser {
             this.enterOuterAlt(localContext, 1);
             {
             this.state = 23;
-            this.match(CommandsParser.TYPE);
+            this.match(CommandsParser.IDENTIFIER);
             this.state = 24;
             this.match(CommandsParser.IDENTIFIER);
             this.state = 25;
@@ -180,7 +179,7 @@ export class CommandsParser extends antlr.Parser {
             this.state = 29;
             this.match(CommandsParser.T__2);
             this.state = 30;
-            this.match(CommandsParser.TYPE);
+            this.match(CommandsParser.IDENTIFIER);
             this.state = 33;
             this.errorHandler.sync(this);
             _la = this.tokenStream.LA(1);
@@ -218,7 +217,7 @@ export class CommandsParser extends antlr.Parser {
             this.enterOuterAlt(localContext, 1);
             {
             this.state = 37;
-            this.match(CommandsParser.TYPE);
+            this.match(CommandsParser.IDENTIFIER);
             this.state = 38;
             this.match(CommandsParser.IDENTIFIER);
             this.state = 42;
@@ -235,9 +234,21 @@ export class CommandsParser extends antlr.Parser {
                 this.errorHandler.sync(this);
                 _la = this.tokenStream.LA(1);
             }
-            this.state = 45;
-            this.match(CommandsParser.ARGUMENT);
-            this.state = 46;
+            this.state = 48;
+            this.errorHandler.sync(this);
+            _la = this.tokenStream.LA(1);
+            while (_la === 10) {
+                {
+                {
+                this.state = 45;
+                this.match(CommandsParser.ARGUMENT);
+                }
+                }
+                this.state = 50;
+                this.errorHandler.sync(this);
+                _la = this.tokenStream.LA(1);
+            }
+            this.state = 51;
             this.match(CommandsParser.T__0);
             }
         }
@@ -256,21 +267,23 @@ export class CommandsParser extends antlr.Parser {
     }
 
     public static readonly _serializedATN: number[] = [
-        4,1,14,49,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,5,0,12,8,0,
+        4,1,13,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,5,0,12,8,0,
         10,0,12,0,15,9,0,1,0,1,0,1,1,1,1,1,1,3,1,22,8,1,1,2,1,2,1,2,1,2,
         1,3,1,3,1,3,1,3,1,3,1,3,3,3,34,8,3,1,3,1,3,1,4,1,4,1,4,5,4,41,8,
-        4,10,4,12,4,44,9,4,1,4,1,4,1,4,1,4,0,0,5,0,2,4,6,8,0,0,48,0,13,1,
-        0,0,0,2,21,1,0,0,0,4,23,1,0,0,0,6,27,1,0,0,0,8,37,1,0,0,0,10,12,
-        3,2,1,0,11,10,1,0,0,0,12,15,1,0,0,0,13,11,1,0,0,0,13,14,1,0,0,0,
-        14,16,1,0,0,0,15,13,1,0,0,0,16,17,5,0,0,1,17,1,1,0,0,0,18,22,3,6,
-        3,0,19,22,3,4,2,0,20,22,3,8,4,0,21,18,1,0,0,0,21,19,1,0,0,0,21,20,
-        1,0,0,0,22,3,1,0,0,0,23,24,5,13,0,0,24,25,5,14,0,0,25,26,5,1,0,0,
-        26,5,1,0,0,0,27,28,5,2,0,0,28,29,5,14,0,0,29,30,5,3,0,0,30,33,5,
-        13,0,0,31,32,5,4,0,0,32,34,5,12,0,0,33,31,1,0,0,0,33,34,1,0,0,0,
-        34,35,1,0,0,0,35,36,5,1,0,0,36,7,1,0,0,0,37,38,5,13,0,0,38,42,5,
-        14,0,0,39,41,5,9,0,0,40,39,1,0,0,0,41,44,1,0,0,0,42,40,1,0,0,0,42,
-        43,1,0,0,0,43,45,1,0,0,0,44,42,1,0,0,0,45,46,5,10,0,0,46,47,5,1,
-        0,0,47,9,1,0,0,0,4,13,21,33,42
+        4,10,4,12,4,44,9,4,1,4,5,4,47,8,4,10,4,12,4,50,9,4,1,4,1,4,1,4,0,
+        0,5,0,2,4,6,8,0,0,54,0,13,1,0,0,0,2,21,1,0,0,0,4,23,1,0,0,0,6,27,
+        1,0,0,0,8,37,1,0,0,0,10,12,3,2,1,0,11,10,1,0,0,0,12,15,1,0,0,0,13,
+        11,1,0,0,0,13,14,1,0,0,0,14,16,1,0,0,0,15,13,1,0,0,0,16,17,5,0,0,
+        1,17,1,1,0,0,0,18,22,3,6,3,0,19,22,3,4,2,0,20,22,3,8,4,0,21,18,1,
+        0,0,0,21,19,1,0,0,0,21,20,1,0,0,0,22,3,1,0,0,0,23,24,5,13,0,0,24,
+        25,5,13,0,0,25,26,5,1,0,0,26,5,1,0,0,0,27,28,5,2,0,0,28,29,5,13,
+        0,0,29,30,5,3,0,0,30,33,5,13,0,0,31,32,5,4,0,0,32,34,5,12,0,0,33,
+        31,1,0,0,0,33,34,1,0,0,0,34,35,1,0,0,0,35,36,5,1,0,0,36,7,1,0,0,
+        0,37,38,5,13,0,0,38,42,5,13,0,0,39,41,5,9,0,0,40,39,1,0,0,0,41,44,
+        1,0,0,0,42,40,1,0,0,0,42,43,1,0,0,0,43,48,1,0,0,0,44,42,1,0,0,0,
+        45,47,5,10,0,0,46,45,1,0,0,0,47,50,1,0,0,0,48,46,1,0,0,0,48,49,1,
+        0,0,0,49,51,1,0,0,0,50,48,1,0,0,0,51,52,5,1,0,0,52,9,1,0,0,0,5,13,
+        21,33,42,48
     ];
 
     private static __ATN: antlr.ATN;
@@ -371,11 +384,14 @@ export class DefContext extends antlr.ParserRuleContext {
     public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
         super(parent, invokingState);
     }
-    public TYPE(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.TYPE, 0)!;
-    }
-    public IDENTIFIER(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.IDENTIFIER, 0)!;
+    public IDENTIFIER(): antlr.TerminalNode[];
+    public IDENTIFIER(i: number): antlr.TerminalNode | null;
+    public IDENTIFIER(i?: number): antlr.TerminalNode | null | antlr.TerminalNode[] {
+    	if (i === undefined) {
+    		return this.getTokens(CommandsParser.IDENTIFIER);
+    	} else {
+    		return this.getToken(CommandsParser.IDENTIFIER, i);
+    	}
     }
     public override get ruleIndex(): number {
         return CommandsParser.RULE_def;
@@ -404,11 +420,14 @@ export class OptionDefContext extends antlr.ParserRuleContext {
     public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
         super(parent, invokingState);
     }
-    public IDENTIFIER(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.IDENTIFIER, 0)!;
-    }
-    public TYPE(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.TYPE, 0)!;
+    public IDENTIFIER(): antlr.TerminalNode[];
+    public IDENTIFIER(i: number): antlr.TerminalNode | null;
+    public IDENTIFIER(i?: number): antlr.TerminalNode | null | antlr.TerminalNode[] {
+    	if (i === undefined) {
+    		return this.getTokens(CommandsParser.IDENTIFIER);
+    	} else {
+    		return this.getToken(CommandsParser.IDENTIFIER, i);
+    	}
     }
     public VALUE(): antlr.TerminalNode | null {
         return this.getToken(CommandsParser.VALUE, 0);
@@ -440,14 +459,14 @@ export class CommandDefContext extends antlr.ParserRuleContext {
     public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
         super(parent, invokingState);
     }
-    public TYPE(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.TYPE, 0)!;
-    }
-    public IDENTIFIER(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.IDENTIFIER, 0)!;
-    }
-    public ARGUMENT(): antlr.TerminalNode {
-        return this.getToken(CommandsParser.ARGUMENT, 0)!;
+    public IDENTIFIER(): antlr.TerminalNode[];
+    public IDENTIFIER(i: number): antlr.TerminalNode | null;
+    public IDENTIFIER(i?: number): antlr.TerminalNode | null | antlr.TerminalNode[] {
+    	if (i === undefined) {
+    		return this.getTokens(CommandsParser.IDENTIFIER);
+    	} else {
+    		return this.getToken(CommandsParser.IDENTIFIER, i);
+    	}
     }
     public FLAG(): antlr.TerminalNode[];
     public FLAG(i: number): antlr.TerminalNode | null;
@@ -456,6 +475,15 @@ export class CommandDefContext extends antlr.ParserRuleContext {
     		return this.getTokens(CommandsParser.FLAG);
     	} else {
     		return this.getToken(CommandsParser.FLAG, i);
+    	}
+    }
+    public ARGUMENT(): antlr.TerminalNode[];
+    public ARGUMENT(i: number): antlr.TerminalNode | null;
+    public ARGUMENT(i?: number): antlr.TerminalNode | null | antlr.TerminalNode[] {
+    	if (i === undefined) {
+    		return this.getTokens(CommandsParser.ARGUMENT);
+    	} else {
+    		return this.getToken(CommandsParser.ARGUMENT, i);
     	}
     }
     public override get ruleIndex(): number {
