@@ -1,0 +1,74 @@
+// Generated from src/cmdlang/Commands.g4 by ANTLR 4.13.1
+
+import { ErrorNode, ParseTreeListener, ParserRuleContext, TerminalNode } from "antlr4ng";
+
+
+import { ProgramContext } from "./CommandsParser.js";
+import { StatementContext } from "./CommandsParser.js";
+import { DefContext } from "./CommandsParser.js";
+import { OptionDefContext } from "./CommandsParser.js";
+import { CommandDefContext } from "./CommandsParser.js";
+
+
+/**
+ * This interface defines a complete listener for a parse tree produced by
+ * `CommandsParser`.
+ */
+export class CommandsListener implements ParseTreeListener {
+    /**
+     * Enter a parse tree produced by `CommandsParser.program`.
+     * @param ctx the parse tree
+     */
+    enterProgram?: (ctx: ProgramContext) => void;
+    /**
+     * Exit a parse tree produced by `CommandsParser.program`.
+     * @param ctx the parse tree
+     */
+    exitProgram?: (ctx: ProgramContext) => void;
+    /**
+     * Enter a parse tree produced by `CommandsParser.statement`.
+     * @param ctx the parse tree
+     */
+    enterStatement?: (ctx: StatementContext) => void;
+    /**
+     * Exit a parse tree produced by `CommandsParser.statement`.
+     * @param ctx the parse tree
+     */
+    exitStatement?: (ctx: StatementContext) => void;
+    /**
+     * Enter a parse tree produced by `CommandsParser.def`.
+     * @param ctx the parse tree
+     */
+    enterDef?: (ctx: DefContext) => void;
+    /**
+     * Exit a parse tree produced by `CommandsParser.def`.
+     * @param ctx the parse tree
+     */
+    exitDef?: (ctx: DefContext) => void;
+    /**
+     * Enter a parse tree produced by `CommandsParser.optionDef`.
+     * @param ctx the parse tree
+     */
+    enterOptionDef?: (ctx: OptionDefContext) => void;
+    /**
+     * Exit a parse tree produced by `CommandsParser.optionDef`.
+     * @param ctx the parse tree
+     */
+    exitOptionDef?: (ctx: OptionDefContext) => void;
+    /**
+     * Enter a parse tree produced by `CommandsParser.commandDef`.
+     * @param ctx the parse tree
+     */
+    enterCommandDef?: (ctx: CommandDefContext) => void;
+    /**
+     * Exit a parse tree produced by `CommandsParser.commandDef`.
+     * @param ctx the parse tree
+     */
+    exitCommandDef?: (ctx: CommandDefContext) => void;
+
+    visitTerminal(node: TerminalNode): void {}
+    visitErrorNode(node: ErrorNode): void {}
+    enterEveryRule(node: ParserRuleContext): void {}
+    exitEveryRule(node: ParserRuleContext): void {}
+}
+
