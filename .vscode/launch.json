@@ -1,34 +1,28 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Name of your launch config",
-            "skipFiles": [
-                "<node_internals>/**"
-            ],
-            "program": "${workspaceFolder}/.../your_entry_script.js",
-            "outFiles": [
-                "${workspaceFolder}/**/*.js"
-                ],
-            "args": [
-                "..."
-            ]
-        },
-        {
-            "name": "Debug ANTLR4 grammar",
-            "type": "antlr-debug",
-            "request": "launch",
-            "input": "tests/cmdlang/res/Converter.cmds",
-            // Bitte hier Pfad zur Grammatik setzen
-            "grammar": "your/grammar.g4",
-            "startRule": "start",
-            "printParseTree": true,
-            "visualParseTree": true
-        }
-    ]
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Name of your launch config",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "${workspaceFolder}/.../your_entry_script.js",
+      "outFiles": ["${workspaceFolder}/**/*.js"],
+      "args": ["..."]
+    },
+    {
+      "name": "Debug ANTLR4 grammar",
+      "type": "antlr-debug",
+      "request": "launch",
+      "input": "tests/cmdlang/res/Converter.cmds",
+      // Bitte hier Pfad zur Grammatik setzen
+      "grammar": "src/cmdlang/Commands.g4",
+      "startRule": "program",
+      "printParseTree": true,
+      "visualParseTree": true
+    }
+  ]
 }

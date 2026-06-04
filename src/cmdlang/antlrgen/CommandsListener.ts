@@ -8,6 +8,7 @@ import { StatementContext } from "./CommandsParser.js";
 import { DefContext } from "./CommandsParser.js";
 import { OptionDefContext } from "./CommandsParser.js";
 import { CommandDefContext } from "./CommandsParser.js";
+import { AppContext } from "./CommandsParser.js";
 
 
 /**
@@ -65,6 +66,16 @@ export class CommandsListener implements ParseTreeListener {
      * @param ctx the parse tree
      */
     exitCommandDef?: (ctx: CommandDefContext) => void;
+    /**
+     * Enter a parse tree produced by `CommandsParser.app`.
+     * @param ctx the parse tree
+     */
+    enterApp?: (ctx: AppContext) => void;
+    /**
+     * Exit a parse tree produced by `CommandsParser.app`.
+     * @param ctx the parse tree
+     */
+    exitApp?: (ctx: AppContext) => void;
 
     visitTerminal(node: TerminalNode): void {}
     visitErrorNode(node: ErrorNode): void {}
