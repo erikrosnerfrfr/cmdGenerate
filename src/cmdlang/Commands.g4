@@ -1,7 +1,6 @@
 grammar Commands;
 
-program: app statement* EOF; // todo: app am anfang, comments nicht skippen sondern mit ? in parserregeln und single line comments kommen nur vor <argumente>
-
+program: app statement* EOF;
 WHITESPACE : [ \t\n\r]+ -> skip;
 COMMENT : '/*' .*? '*/';
 ONE_LINE_COMMENT  : '//' ~[\r\n]*;
@@ -9,11 +8,6 @@ INT: [1-9][0-9]*;
 FLAG: '-''-'[a-zA-Z0-9_]+;
 ARGUMENT: '<'IDENTIFIER'>';
 STRING : '"' .*? '"' ;
-
-// TYPE
-//     : 'boolean'
-//     | 'string'
-//     ;
 
 
 VALUE
@@ -25,21 +19,17 @@ VALUE
 
 IDENTIFIER : [a-zA-Z0-9_]+;
 
-
 /////////////////////////////////////////
 
 statement
     : optionDef
-    | def
     | commandDef;
 
-def: COMMENT? IDENTIFIER IDENTIFIER';';
-
 optionDef
-    : COMMENT? 'option' IDENTIFIER':' IDENTIFIER('='VALUE)?';';
+    : comment=COMMENT? id='option' name=IDENTIFIER':' type=IDENTIFIER('='value=VALUE)?';';
 
 commandDef
-    : COMMENT? IDENTIFIER IDENTIFIER (FLAG)* (ONE_LINE_COMMENT? ARGUMENT)*';';
+    : comment=COMMENT? id='command' name=IDENTIFIER (flags+=FLAG)* (onelinecomments+=ONE_LINE_COMMENT? args+=ARGUMENT)*';';
 
 app
-    : COMMENT? 'app' IDENTIFIER';';
+    : comment=COMMENT? id='app' name=IDENTIFIER';';

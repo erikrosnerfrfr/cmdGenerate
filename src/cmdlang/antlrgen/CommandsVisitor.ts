@@ -5,7 +5,6 @@ import { AbstractParseTreeVisitor } from "antlr4ng";
 
 import { ProgramContext } from "./CommandsParser.js";
 import { StatementContext } from "./CommandsParser.js";
-import { DefContext } from "./CommandsParser.js";
 import { OptionDefContext } from "./CommandsParser.js";
 import { CommandDefContext } from "./CommandsParser.js";
 import { AppContext } from "./CommandsParser.js";
@@ -31,12 +30,6 @@ export class CommandsVisitor<Result> extends AbstractParseTreeVisitor<Result> {
      * @return the visitor result
      */
     visitStatement?: (ctx: StatementContext) => Result;
-    /**
-     * Visit a parse tree produced by `CommandsParser.def`.
-     * @param ctx the parse tree
-     * @return the visitor result
-     */
-    visitDef?: (ctx: DefContext) => Result;
     /**
      * Visit a parse tree produced by `CommandsParser.optionDef`.
      * @param ctx the parse tree

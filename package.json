@@ -1,15 +1,16 @@
 {
-  "name": "stc.blatt05",
+  "name": "stc.blatt06",
   "version": "1.0.0",
   "description": "Software Tool Construction, Blatt 05",
   "bin": {
-    "cmdlang": "./bin/cmdlang.js"
+    "cmdlang": "./bin/cmdlang.js",
+    "cmdval": "./bin/cmdlang.js"
   },
   "scripts": {
     "_compile": "tsc",
     "_compile.watch": "tsc --watch",
     "_copyfiles": "copyfiles --up 1 \"./src/**/*.!(mts|ts|g4|interp|tokens)\" -e \"./src/.antlr\" dist",
-    "abgabe": "ziplocalgit zip -f abgabe_Blatt_05.zip --addCopilotHistory --remotePath /workspaces",
+    "abgabe": "ziplocalgit zip -f abgabe_Blatt_06.zip --addCopilotHistory --remotePath /workspaces",
     "ailog": "copilothistory export -o ailog.md --remotePath /workspaces",
     "antlr": "antlr4ng -Dlanguage=TypeScript -o src/cmdlang/antlrgen -Xexact-output-dir -listener -visitor src/cmdlang/Commands.g4",
     "build": "npm run pretest",
