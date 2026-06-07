@@ -92,6 +92,7 @@ export async function cmdValidate(filePath: string): Promise<void> {
 
     const modelBuilder = new ModelBuilder();
     modelBuilder.visit(tree);
+    modelBuilder.resolve();
     const table = modelBuilder.symbolTable;
     console.log(table);
   } catch (error) {

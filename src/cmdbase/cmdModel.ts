@@ -1,3 +1,5 @@
+import { ParserRuleContext } from "antlr4ng";
+
 export interface AppNode {
   comment?: string;
   name: string;
@@ -11,9 +13,10 @@ export interface OptionDefNode {
 }
 
 export interface CommandDefNode {
+  ctx: ParserRuleContext;
   comment?: string;
   name: string;
-  flags: string[];
+  flags: OptionDefNode[];
   onelinecomments?: string[];
   arguments: string[];
 }
