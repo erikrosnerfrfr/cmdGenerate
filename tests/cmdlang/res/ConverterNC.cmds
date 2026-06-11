@@ -1,0 +1,30 @@
+app converter;
+command convert --encodingSource --encodingTarget --enforceJsonc --dry --verbose --debug --quiet 
+<source>
+<target>;
+
+command info;
+
+/*
+lonk
+*/
+option verbose: boolean = false;
+
+option debug: boolean = false;
+
+option quiet: boolean = false;
+
+option dry: boolean = false;
+
+option encodingSource: string;
+
+option encodingTarget: string;
+
+option enforceJsonc: boolean = false;
+
+/*
+das ist ein command
+*/
+command validate --encodingSource --enforceJsonc --verbose --debug --quiet 
+<source>
+<source>;

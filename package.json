@@ -1,7 +1,7 @@
 {
   "name": "stc.blatt06",
   "version": "1.0.0",
-  "description": "Software Tool Construction, Blatt 05",
+  "description": "Software Tool Construction, Blatt 06",
   "bin": {
     "cmdlang": "./bin/cmdlang.js",
     "cmdval": "./bin/cmdlang.js"

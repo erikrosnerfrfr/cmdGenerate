@@ -18,7 +18,12 @@ export interface CommandDefNode {
   name: string;
   flags: OptionDefNode[];
   onelinecomments?: string[];
-  arguments: string[];
+  arguments: ArgDefNode[];
+}
+
+export interface ArgDefNode {
+  onelinecomment?: string;
+  name: string;
 }
 
 export interface ProgramNode {

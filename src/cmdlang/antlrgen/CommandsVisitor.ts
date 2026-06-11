@@ -8,6 +8,7 @@ import { StatementContext } from "./CommandsParser.js";
 import { OptionDefContext } from "./CommandsParser.js";
 import { CommandDefContext } from "./CommandsParser.js";
 import { AppContext } from "./CommandsParser.js";
+import { ArgdefContext } from "./CommandsParser.js";
 
 
 /**
@@ -48,5 +49,11 @@ export class CommandsVisitor<Result> extends AbstractParseTreeVisitor<Result> {
      * @return the visitor result
      */
     visitApp?: (ctx: AppContext) => Result;
+    /**
+     * Visit a parse tree produced by `CommandsParser.argdef`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitArgdef?: (ctx: ArgdefContext) => Result;
 }
 

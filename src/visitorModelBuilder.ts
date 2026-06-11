@@ -20,10 +20,14 @@ export class ModelBuilder
   readonly referenceTable = new Map<string, string[]>();
 
   visitApp(ctx: AppContext): void {
+    const id = ctx.IDENTIFIER();
     const node: AppNode = {
       name: ctx.IDENTIFIER().getText(),
       comment: ctx.COMMENT()?.getText() || undefined,
     };
+    if (this.symbolTable.has(node.name)) {
+      throw new SemanticError(node.name + " gibt es bereits", id);
+    }
     this.symbolTable.set(node.name, node);
   }
 
@@ -34,6 +38,9 @@ export class ModelBuilder
       value: ctx._value?.text,
       comment: ctx._comment?.text || undefined,
     };
+    if (this.symbolTable.has(node.name)) {
+      throw new SemanticError(node.name + " gibt es bereits", ctx._name!);
+    }
     this.symbolTable.set(node.name, node);
   }
 
@@ -42,15 +49,46 @@ export class ModelBuilder
       ctx: ctx, // damit ich meine semantic errors mit in ctx hab weil commands options brauchen
       name: ctx._name!.text!,
       flags: [],
-      arguments: ctx._args?.map((a) => a.text!),
+      arguments: ctx.argdef()?.map((a) => ({
+        name: a._arg!.text!.slice(1, -1),
+        onelinecomment: a._onelinecomment?.text,
+      })),
       comment: ctx._comment?.text || undefined,
     };
+    if (this.symbolTable.has(node.name)) {
+      throw new SemanticError(node.name + " gibt es bereits", ctx._name!);
+    }
+
+    const flagNames = new Set<string>();
+    for (const flag of ctx._flags) {
+      const name = flag.text!.slice(2);
+      if (flagNames.has(name)) {
+        throw new SemanticError(`Flag '${name}' kommt mehrfach vor`, flag);
+      }
+      flagNames.add(name);
+    }
+
+    const argNames = new Set<string>();
+    for (const arg of ctx.argdef()) {
+      const name = arg._arg!.text!.slice(1, -1);
+      if (argNames.has(name)) {
+        throw new SemanticError(
+          `Argument '${name}' kommt mehrfach vor`,
+          arg._arg!,
+        );
+      }
+      argNames.add(name);
+    }
     this.symbolTable.set(node.name, node);
     this.referenceTable.set(
       node.name,
       ctx._flags.map((f) => f.text?.slice(2)!),
     );
   }
+
+  // visitArgDefContext(ctx: ArgDefContext): void {
+
+  // }
 
   resolve(): void {
     for (const [commandName, flagNames] of this.referenceTable) {

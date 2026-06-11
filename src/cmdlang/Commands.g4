@@ -29,7 +29,10 @@ optionDef
     : comment=COMMENT? id='option' name=IDENTIFIER':' type=IDENTIFIER('='value=VALUE)?';';
 
 commandDef
-    : comment=COMMENT? id='command' name=IDENTIFIER (flags+=FLAG)* (onelinecomments+=ONE_LINE_COMMENT? args+=ARGUMENT)*';';
+    : comment=COMMENT? id='command' name=IDENTIFIER (flags+=FLAG)* argdef*';';
 
 app
     : comment=COMMENT? id='app' name=IDENTIFIER';';
+
+argdef
+    : onelinecomment=ONE_LINE_COMMENT? arg=ARGUMENT;
