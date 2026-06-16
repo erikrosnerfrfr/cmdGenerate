@@ -2,12 +2,9 @@ import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { CharStream, CommonTokenStream } from "antlr4ng";
 import { CommandsLexer } from "./cmdlang/antlrgen/CommandsLexer";
-import {
-  CommandsParser,
-} from "./cmdlang/antlrgen/CommandsParser";
+import { CommandsParser } from "./cmdlang/antlrgen/CommandsParser";
 import { CliErrorListener } from "./cliErrorListener";
 import { ModelBuilder } from "./visitorModelBuilder";
-
 
 export async function cmdValidate(filePath: string): Promise<void> {
   try {
@@ -36,6 +33,7 @@ export async function cmdValidate(filePath: string): Promise<void> {
     modelBuilder.visit(tree);
     modelBuilder.resolve();
     const table = modelBuilder.symbolTable;
+    console.log(true + "1");
     //console.log(table);
   } catch (error: any) {
     console.log(`${error.message}`);
