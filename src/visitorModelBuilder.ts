@@ -45,6 +45,13 @@ export class ModelBuilder
     if (this.symbolTable.has(node.name)) {
       throw new SemanticError(node.name + " gibt es bereits", ctx._name!);
     }
+
+    if (!["boolean", "number", "string"].includes(node.type)) {
+      throw new SemanticError(
+        node.type + " ist kein gueltiger Typ",
+        ctx._name!,
+      );
+    }
     this.symbolTable.set(node.name, node);
   }
 

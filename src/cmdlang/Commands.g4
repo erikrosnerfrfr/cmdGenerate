@@ -6,7 +6,7 @@ COMMENT : '/*' .*? '*/';
 ONE_LINE_COMMENT  : '//' ~[\r\n]*;
 INT: [1-9][0-9]*;
 FLAG: '-''-'[a-zA-Z0-9_]+;
-ARGUMENT: '<'IDENTIFIER'>';
+ARGUMENT: '<'IDENTIFIER'>' | '['IDENTIFIER']';
 STRING : '"' .*? '"' ;
 
 
