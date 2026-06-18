@@ -23,6 +23,7 @@ export class SemanticError extends Error {
       path = source.tokenSource?.inputStream?.name;
     }
 
-    super(`${path || "unknown"}:${line}:${col! + 1}: ${message}`);
+    super(`${path || "unknown"}:${line}:${col! + 1} "${message}"`);
+    process.exitCode = 1;
   }
 }

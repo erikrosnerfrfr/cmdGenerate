@@ -20,15 +20,19 @@ export class ModelBuilder
   readonly referenceTable = new Map<string, string[]>();
 
   visitApp(ctx: AppContext): void {
-    const id = ctx.IDENTIFIER();
-    const node: AppNode = {
-      name: ctx.IDENTIFIER().getText(),
-      comment: ctx.COMMENT()?.getText() || undefined,
-    };
-    if (this.symbolTable.has(node.name)) {
-      throw new SemanticError(node.name + " gibt es bereits", id);
+    try {
+      const id = ctx.IDENTIFIER();
+      const node: AppNode = {
+        name: ctx.IDENTIFIER().getText(),
+        comment: ctx.COMMENT()?.getText() || undefined,
+      };
+      if (this.symbolTable.has(node.name)) {
+        throw new SemanticError(node.name + " gibt es bereits", id);
+      }
+      this.symbolTable.set(node.name, node);
+    } catch (error: any) {
+      throw error;
     }
-    this.symbolTable.set(node.name, node);
   }
 
   visitOptionDef(ctx: OptionDefContext): void {
@@ -86,10 +90,6 @@ export class ModelBuilder
     );
   }
 
-  // visitArgDefContext(ctx: ArgDefContext): void {
-
-  // }
-
   resolve(): void {
     for (const [commandName, flagNames] of this.referenceTable) {
       const command = this.symbolTable.get(commandName) as CommandDefNode;
@@ -97,7 +97,7 @@ export class ModelBuilder
         const option = this.symbolTable.get(flagName);
         if (!option) {
           throw new SemanticError(
-            "option: " + option + " existiert nicht",
+            "option: " + flagName + " existiert nicht",
             command.ctx,
           );
         }

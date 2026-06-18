@@ -33,9 +33,11 @@ export async function cmdValidate(filePath: string): Promise<void> {
     modelBuilder.visit(tree);
     modelBuilder.resolve();
     const table = modelBuilder.symbolTable;
-    console.log(true + "1");
+    process.exit(0);
     //console.log(table);
   } catch (error: any) {
-    console.log(`${error.message}`);
+    // console.log(`${error.message}`);
+    process.exitCode = 1;
+    program.error(error.message);
   }
 }
