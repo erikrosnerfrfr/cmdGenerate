@@ -75,7 +75,7 @@ export class ProjectGenerator {
     );
 
     for (const cmd of commands) {
-      const fileName = `cmd${cmd.name.charAt(0).toUpperCase() + cmd.name.slice(1)}.ts`;
+      const fileName = `cmd${cmd.name.charAt(0).toUpperCase() + cmd.name.slice(1)}TOOL.ts`;
       this.writeFile(
         path.join(outFolder, "src", fileName),
         this.generateCommandAction(cmd),
@@ -194,7 +194,7 @@ require('../dist/main.js');
     const imports = commands
       .map((cmd) => {
         const clsName = cmd.name.charAt(0).toUpperCase() + cmd.name.slice(1);
-        return `import { cmd${cmd.name} } from './cmd${clsName}.js';`;
+        return `import { cmd${cmd.name} } from './cmd${clsName}TOOL.js';`;
       })
       .join("\n");
 
