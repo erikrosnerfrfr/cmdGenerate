@@ -6,7 +6,7 @@ app converter;
 /*
 Validates given file
 */
-command validate --encodingSource --enforceJsonc --verbose --debug --quiet 
+commant validate --encodingSource --enforceJsonc --verbose --debug --quiet 
     // Source file, type is automatically recognized by extension
     <source>;
 
