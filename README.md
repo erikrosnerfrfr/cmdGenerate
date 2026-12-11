@@ -1,58 +1,61 @@
-# STC, Blatt 05
+# CmdLang CLI
 
-Zur Bearbeitung und Abgabe des Aufgabenblattes gehen Sie wie folgt vor:
+This project contains a command-line tool for validating and generating TypeScript command-line applications from `.cmds` schema files.
 
-1. Erstellen Sie einen Fork des Projekts unter Ihrer Gitlab-Kennung.
-2. Setzen Sie die Sichtbarkeit Ihres Forks auf private.
-3. Klonen Sie Ihren Fork.
-4. Führen Sie `npm install` im Projektverzeichnis aus.
-5. Bearbeiten Sie die Aufgabe auf dem Branch "main" (dies ist der Standard, normalerweise sollten Sie mit Branches nichts zu tun haben).
-6. 'Committen' Sie alle Ihre Änderungen mindestens nach jeder Teilaufgabe. Geben Sie sinnvolle Commit-Messages an!
+## Features
 
-Das erstellte Commando-Zeilen-Tool muss in der `package.json` im Abschnitt `bin` konfiguriert sein!
+- Parses a `.cmds` file with an ANTLR-generated lexer and parser.
+- Validates command, option, argument, and app definitions.
+- Generates a TypeScript CLI project containing Commander configuration and command action stubs.
+- Supports a dry run and optional overwriting of existing generated files.
+- Includes Jest tests and a VS Code extension workspace for command-language support.
 
-Die Pipeline (siehe Badge oben) zeigt Ihnen in Ihrem Gitlab-Fork an, ob Ihr Projekt grundsätzlich für die automatische Korrektur vorbereitet ist. Dazu müssen Sie alle Ihre Änderungen mit `git push` nach Gitlab spielen.
+## Requirements
 
-Für die Abgabe erstellen Sie eine Zip-Datei `abgabe-Blatt_05.zip` mittels
-```
-npm run abgabe
-```
-Diese enthält Ihr lokales Repository. Diese Datei müssen Sie dann in Moodle hochladen.
+- Node.js and npm
+- TypeScript-compatible command prompt or terminal
 
-Weiteres zur Bearbeitung und Abgabe finden Sie im Blatt "Modalitäten" unter Moodle.
-
-# Hinweise zum Einloggen bei Gitlab und zu Docker und Dev Container
-
-## Token erstellen
-
-Um ein Projekt von Gitlab mit `git clone https://gitlab.bht-berlin.de/...` zu klonen, müssen Sie sich auf Ihrem Rechner bei Gitlab einloggen. Das Gitlab der BHT benötigt dazu eine 2-Faktor-Authentifierung mit einem Token. Das Token müssen Sie unter 
-https://gitlab.bht-berlin.de/-/user_settings/personal_access_tokens erstellen, eine Anleitung finden Sie unter im Kursbereich im LMS unter Zusatzmaterial. Falls Sie planen, mit Dev Containern zu arbeiten -- was aus Sicherheitsgründen empfpohlen wird -- beachten Sie bitte, bei dem Access Token `read_registry` zu setzen.
-
-Generell müssen Sie nun auf Ihrem Rechner beim Einloggen statt Ihres Passwort das Token verwenden! Speichern Sie das Token also unbedingt irgendwo sicher ab (am besten in einem Passwort-Manager), da es in Gitlab nur beim ersten Mal angezeigt wird.
-
-## Klonen
-
-Beim ersten Klonen wird git dann nach Ihrem Username und Passwort fragen. Je nach Einstellungen und Betriebssystem kann dabei ein Fenster aufgehen oder Sie müssen die Informationen in der Kommandozeile eingeben. Verwenden Sie **als Passwort nun das Token** und nicht Ihr Gitlab-Passwort!
-
-## Dev Container
-
-Falls Sie Dev Container -- eine Beschreibung finden sie ebenfalls im LMS unter Zusatzmaterial -- verwenden, müssen Sie folgende Dinge beachten:
-
-- Sie müssen Docker installiert haben. Tipps zur Installation finden Sie in der [Dokumentation zu Dev Container](https://code.visualstudio.com/docs/devcontainers/containers#_installation).
-- Sie müssen die Extension ['Dev Container'](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) in VS Code installiert haben.
-
-Wenn Sie nun ein Projekt lokal geklont haben und es mit VS Code öffnen, wird VS Code Ihnen unten rechtes ein kleines Fenster anzeigen, dass eine Dev Container-Konfiguration gefunden wurde und ob Sie das Projekt im Dev Container öffnen wollen. Bestätigen Sie dieses. Sie können alternativ das Projekt auch direkt im Dev Container öffnen, wählen Sie dazu in der Command-Palette `Dev Containers: Open Folder Dev Container...` aus.
-
-Beim Starten des Dev Containers wird wieder unten rechts ein Fenster angezeigt, in dem man ein Log öffnen kann. Eventuell ist es sinnvoll, beim ersten Starten dieses Log zu öffnen. Beim ersten Start wird es auf jeden Fall länger dauern, da zunächst das Docker-Image geladen werden muss. Das Image ist mit 1 GByte ziemlich groß, allerdings werden die 1 GByte nur beim ersten Mal geladen. Falls Sie bereits ein ähnliches Image mal in einem anderen Zusammenhang geladen haben, wird auch weniger geladen -- Docker ist da extrem effezient!).
-
-Falls das Starten mit dem Dev Container nicht klappt, kann das daran liegen, dass Sie sich bei der BHT-Gitlab-Docker-Registry (von dort wird das Image geladen) noch anmelden müssen. Gehen Sie dazu einfach irgendwo in den Terminal und geben Sie dort ein:
+## Setup
 
 ```bash
-docker login registry.bht-berlin.de:443 -u «username» --password-stdin
+git clone <your-github-repository-url>
+cd stc.blatt05
+npm install
+npm run build
+npm test
 ```
 
-wobei Sie `«username»` durch Ihre Gitlab-Kennung (also die Campus-ID) ersetzen. **Als Passwort geben Sie dann das Token ein** und nicht Ihr eigentliches Passwort!
+To use the CLI locally, install the package from the project directory:
 
-## Lizenz (License)
+```bash
+npm link
+```
 
-Die Dateien dürfen nur im Rahmen der oben genannten Vorlesung verwendet werden und sind nur zum persönlichen Gebrauch bestimmt.
+## Usage
+
+Validate a schema:
+
+```bash
+cmdlang validate ./tests/cmdlang/res/Converter.cmds
+```
+
+Preview generated files without writing them:
+
+```bash
+cmdlang generate ./tests/cmdlang/res/Converter.cmds --outFolder ./generated --dry
+```
+
+Generate a project:
+
+```bash
+cmdlang generate ./tests/cmdlang/res/Converter.cmds --outFolder ./generated
+```
+
+Use `--overwrite` to replace files that already exist. The generator writes package metadata, TypeScript configuration, a launcher, and command action files into the selected output folder.
+
+## Development
+
+- `npm run antlr` regenerates parser sources from `src/cmdlang/Commands.g4`.
+- `npm run build` runs grammar generation, TypeScript compilation, and file copying.
+- `npm test` runs the Jest test suite.
+- `npm run clean` removes generated build and coverage files.
